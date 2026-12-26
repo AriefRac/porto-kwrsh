@@ -53,6 +53,21 @@ Promise.all(buktiHadir.map(img => hasil.get(img))).then(ada => {
         `${ada.filter(Boolean).length} dari ${ada.length} bukti sudah diunggah.`;
 });
 
+// ---------- Tautan langsung ke bagian, mis. .../#jawaban-uas ----------
+// Kotak dan gambar yang muncul belakangan menggeser halaman, jadi posisinya dihitung
+// ulang setelah semua gambar selesai, kecuali pengunjung sudah mulai menggulir sendiri.
+function keBagian() {
+    const bagian = location.hash && document.getElementById(location.hash.slice(1));
+    if (bagian) window.scrollTo({ top: bagian.getBoundingClientRect().top + scrollY, behavior: "instant" });
+}
+let sudahDigulir = false;
+["wheel", "touchstart", "pointerdown", "keydown"].forEach(jenis =>
+    addEventListener(jenis, () => { sudahDigulir = true; }, { once: true, passive: true }));
+const keBagianAwal = () => { if (!sudahDigulir) keBagian(); };
+keBagianAwal();
+addEventListener("load", keBagianAwal);
+Promise.all(hasil.values()).then(keBagianAwal);
+
 // ---------- Tombol berkas (PDF, PPTX, DOCX) ----------
 document.querySelectorAll("a[data-file]").forEach(async a => {
     const calon = a.dataset.ext.split(" ").map(ext => a.dataset.file + "." + ext);
