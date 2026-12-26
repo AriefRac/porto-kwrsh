@@ -84,7 +84,7 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 22px;
     list-style: none;
 }
 
@@ -909,6 +909,12 @@ td a:hover, .tautan:hover { text-decoration: underline; }
 
 .galeri { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
 .galeri img { height: 170px; max-width: 100%; object-fit: cover; border: 1px solid #292c32; border-radius: 8px; }
+/* Isi PDF tugas, digulir di dalam kotaknya */
+.halaman { color-scheme: dark; height: min(75vh, 640px); overflow-y: auto; padding: 14px; background: #0d0f12; border: 1px solid #292c32; border-radius: 8px; }
+.halaman img { display: block; width: 100%; min-height: 160px; background: #fff; }
+.halaman img + img { margin-top: 12px; }
+.halaman:focus-visible { outline: 2px solid #6ea8fe; outline-offset: 3px; }
+.slide { display: block; width: 100%; aspect-ratio: 16 / 10; margin-top: 20px; border: 1px solid #292c32; border-radius: 8px; background: #0d0f12; }
 .berkas { display: inline-block; margin-top: 20px; padding: 11px 18px; border: 1px solid #343840; border-radius: 6px; color: #f5f5f5; font-size: 14px; font-weight: 600; }
 a.berkas:hover { border-color: #6ea8fe; color: #6ea8fe; }
 span.berkas { border-style: dashed; color: #858a94; font-weight: 400; }
@@ -919,6 +925,7 @@ span.berkas { border-style: dashed; color: #858a94; font-weight: 400; }
 .uas p, .uas li { color: #c3c6cd; max-width: 760px; }
 .uas ul, .uas ol { padding-left: 20px; }
 .uas .kosong { color: #858a94; font-style: italic; }
+.uas table { min-width: 0; }
 
 a:focus-visible, button:focus-visible, summary:focus-visible, [data-zoom]:focus-visible { outline: 2px solid #6ea8fe; outline-offset: 3px; }
 

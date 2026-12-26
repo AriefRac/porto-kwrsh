@@ -11,6 +11,19 @@ document.getElementById("hadir-grid").innerHTML = pertemuan.map(([kode, nama]) =
     `<figure class="hadir"><img data-src="assets/kehadiran/${kode}" data-zoom alt="Bukti kehadiran ${nama}"><figcaption>${nama}</figcaption></figure>`
 ).join("");
 
+// ---------- Halaman tugas: 01.webp, 02.webp, ... hasil buat-halaman.py ----------
+document.querySelectorAll("[data-halaman]").forEach(kotak => {
+    const jumlah = Number(kotak.dataset.jumlah);
+    for (let i = 1; i <= jumlah; i++) {
+        const img = new Image();
+        img.loading = "lazy"; // hanya dimuat saat digulir mendekati halamannya
+        img.alt = `Halaman ${i} dari ${jumlah}`;
+        img.setAttribute("data-zoom", "");
+        img.src = `${kotak.dataset.halaman}/${String(i).padStart(2, "0")}.webp`;
+        kotak.append(img);
+    }
+});
+
 // ---------- Memuat gambar ----------
 function muatGambar(img) {
     return new Promise(selesai => {

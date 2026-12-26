@@ -11,15 +11,25 @@ Setelah file ditaruh, halaman menampilkannya otomatis.
 |---|---|---|
 | `assets/profil/` | `foto` | Foto profil, paling pas rasio 4:5 |
 | `assets/kehadiran/` | `p01` sampai `p15`, `uts`, `uas` | Bukti presensi tiap pertemuan |
-| `assets/tugas/` | `laporan-on-the-side.pdf` atau `.docx` | Laporan Kelompok 3 |
-| `assets/tugas/` | `swot-wirausaha-vs-pns.pdf` atau `.pptx` | Presentasi SWOT |
+| `assets/tugas/` | `laporan-on-the-side.pdf` | Sudah ada |
 | `assets/tugas/` | `uts.pdf` | Sudah ada |
-| `assets/tugas/` | `peta-persepsi`, `strategy-canvas`, `sinergi`, `bmc` | Gambar laporan, opsional |
+| `assets/tugas/` | `peta-persepsi`, `strategy-canvas`, `sinergi`, `bmc` | Gambar laporan, sudah ada |
 | `assets/uas/` | `percakapan` | Screenshot obrolan calon pengguna |
 | `assets/proyek/` | `pengaduan`, `wpcc` | Screenshot proyek |
 | `assets/sertifikat/` | `ddc`, `wpcc`, `frontend` | Gambar sertifikat |
 
 Repo ini publik. Tutup nama, NIM, dan nomor HP orang lain di bukti presensi dan screenshot obrolan.
+
+## Menampilkan isi PDF tugas
+
+Isi tugas tampil sebagai gambar per halaman karena PDF bawaan browser sering tidak muncul di Google Sites dan HP.
+Kalau PDF diganti, buat ulang gambarnya, lalu sesuaikan `data-jumlah` di `index.html`:
+
+```
+python buat-halaman.py assets/tugas/laporan-on-the-side.pdf
+```
+
+Presentasi SWOT Wirausaha vs PNS dibaca langsung dari Drive kelompok, jadi file di Drive harus tetap publik.
 
 ## Mengisi Jawaban UAS
 
